@@ -17,6 +17,7 @@
   --accent-text: #67e8f9; /* readable accent on dark */
   --accent-contrast: #062a33;
   --amber: #fbbf24;
+  --highlight: #fde68a;   /* amber-200 — key phrases on dark */
   --grid-line: rgba(148, 163, 184, 0.06);
   --vignette: rgba(2, 6, 23, 0.92);
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
@@ -478,6 +479,13 @@ html.light .hero-photo::before {
   /* keep the highlight painted on every line when the phrase wraps */
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+/* Dark theme: a tinted box disappears into the navy (1.3:1), so highlight with
+   soft gold text instead (15:1+ on page backgrounds); cyan stays for metrics */
+html:not(.light) .hl {
+  color: var(--highlight);
+  background: none;
+  padding: 0;
 }
 /* Metric / number: bold accent so results pop out of bullets */
 .hl-num {
