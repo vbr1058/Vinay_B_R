@@ -660,6 +660,15 @@ html.light .impact li { color: #475569; }
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 70%, transparent);
 }
+/* Technical detail nested under a headline bullet */
+.tech {
+  list-style: none;
+  margin: 0.45rem 0 0.35rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+.impact .tech li { padding: 0.2rem 0 0.2rem 1rem; font-size: 0.89rem; }
+.impact .tech li::before { top: 0.8rem; width: 5px; height: 1px; border-radius: 0; background: var(--muted); }
 
 /* ---------- Skills ---------- */
 .skills-grid {
