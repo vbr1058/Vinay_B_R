@@ -711,6 +711,24 @@ html.light .impact li { color: #475569; }
 html.light .project-card > p:not(.project-context):not(.placeholder) { color: #475569; }
 .project-card .tags { margin-top: 1rem; }
 
+/* Featured project: full-width card with metrics and two detail columns */
+.project-featured { grid-column: 1 / -1; }
+.project-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 2.2rem;
+  margin-top: 1.4rem;
+}
+.project-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 2rem;
+  margin-top: 1.5rem;
+}
+.project-cols h4 { font-size: 0.95rem; font-weight: 600; color: var(--text-strong); }
+.project-cols .impact { margin-top: 0.4rem; }
+@media (max-width: 860px) { .project-cols { grid-template-columns: 1fr; } }
+
 .placeholder {
   margin-top: 0.8rem;
   font-size: 0.78rem;
