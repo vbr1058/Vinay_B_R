@@ -151,6 +151,10 @@
               <li>Built <strong class="hl">AI-assisted testing workflows</strong> using Claude, GitHub Copilot, and Cursor, accelerating test generation, code review, and debugging speed significantly.</li>
               <li>Integrated <strong class="hl">AI model output validation</strong> (OpenAI, Claude, Gemini) into <strong class="hl">CI/CD quality gates</strong> for continuous LLM quality assurance.</li>
               <li>Designed frameworks for testing complex <strong class="hl">microservices architectures</strong> and AI-driven system behaviors at scale.</li>
+              <li>Built a <strong class="hl">Java 17 BPM Simulator</strong> in about <strong class="hl-num">a week</strong> that stands in for real Business Process Monitor agents, so enterprise-scale certification of AI Operations Management (AIOM) no longer needs a separate VM per agent.</li>
+              <li>Scaled <strong class="hl">synthetic-monitoring load tests</strong> from <strong class="hl-num">14,409</strong> to <strong class="hl-num">22,320</strong> configured entities (<strong class="hl-num">+55%</strong>) with <strong class="hl-num">60</strong> simulated agents and <strong class="hl-num">zero</strong> pod restarts in the services under test.</li>
+              <li>Validated <strong class="hl">APM-to-AIOM data migration</strong> across raw, component, error, hourly, and daily data, including a dataset of <strong class="hl-num">17.6M</strong> raw records.</li>
+              <li>Worked on a <strong class="hl">pytest and DeepEval framework</strong> for RAG evaluation, with dataset, document, retrieval, and chat-session checks across QA, DEV, and PROD, reported in Allure.</li>
             </ul>
           </li>
           <li class="timeline-item reveal">
@@ -231,6 +235,38 @@
           <div class="rule" aria-hidden="true"></div>
         </div>
         <div class="projects-grid">
+          <article class="project-card project-featured reveal" id="bpm-simulator">
+            <p class="project-context">OpenText</p>
+            <h3>BPM Simulator — Enterprise-Scale Agent Simulation</h3>
+            <p>Certifying a monitoring platform at enterprise scale used to mean one VM for every Business Process Monitor (BPM) agent. This simulator replaces those VMs with lightweight Docker containers that behave like real agents to the platform.</p>
+            <div class="project-stats">
+              <div class="stat"><span class="stat-num">60</span><span class="stat-label">Simulated agents</span></div>
+              <div class="stat"><span class="stat-num">22,320</span><span class="stat-label">Entities configured</span></div>
+              <div class="stat"><span class="stat-num">+55%</span><span class="stat-label">Scale vs previous run</span></div>
+              <div class="stat"><span class="stat-num">0</span><span class="stat-label">Pod restarts under load</span></div>
+              <div class="stat"><span class="stat-num">~1 week</span><span class="stat-label">To build</span></div>
+            </div>
+            <div class="project-cols">
+              <div>
+                <h4>How it works</h4>
+                <ul class="impact">
+                  <li>Registers each agent, syncs time, polls for applications, scripts, and schedules, and downloads scripts.</li>
+                  <li>Keeps each agent's RSA identity and state in a Docker volume, so registrations survive restarts.</li>
+                  <li>Pushes synthetic samples with configurable error and snapshot rates.</li>
+                  <li>Deploys through Jenkins and Docker Compose, with a Flask dashboard on Vertica for polling status and response times.</li>
+                </ul>
+              </div>
+              <div>
+                <h4>What went well</h4>
+                <ul class="impact">
+                  <li>Grew the test profile from <strong class="hl-num">1,601</strong> to <strong class="hl-num">2,480</strong> applications and from <strong class="hl-num">11,207</strong> to <strong class="hl-num">17,360</strong> transactions.</li>
+                  <li>Completed a separate k6 API load test: <strong class="hl-num">15</strong> concurrent sessions, <strong class="hl-num">1,520</strong> requests, <strong class="hl-num">0%</strong> failures.</li>
+                  <li>Exercised agent churn: <strong class="hl-num">25</strong> agents down and back up, gradual recovery, and random drops across <strong class="hl-num">50</strong> agents.</li>
+                </ul>
+              </div>
+            </div>
+            <ul class="tags"><li>Java 17</li><li>Maven</li><li>Docker Compose</li><li>Jenkins</li><li>Kubernetes</li><li>k6</li><li>Flask</li><li>Vertica</li><li>Grafana</li></ul>
+          </article>
           <article class="project-card reveal">
             <p class="project-context">OpenText</p>
             <h3>AI Agent Evaluation Framework</h3>
